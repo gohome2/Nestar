@@ -32,4 +32,3 @@ export class MemberResolver {
 		return this.memberService.getMember();
 	}
 }
-s;
