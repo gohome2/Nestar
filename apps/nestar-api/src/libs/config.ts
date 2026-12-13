@@ -10,3 +10,10 @@ export const availableAgentSorts = [
 	'memberViews',
 	'memberRank',
 ];
+
+export const availableMemberSorts = [
+	'createdAt',
+	'updatedAt',
+	'memberLikes',
+	'memberViews',
+];
