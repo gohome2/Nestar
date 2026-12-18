@@ -1,11 +1,11 @@
-import type { ObjectId } from 'mongoose';
+import type { ObjectId, Types } from 'mongoose';
 
 export interface T {
 	[key: string]: any;
 }
 
 export interface StatisticModifier {
-	_id: ObjectId;
+	_id: ObjectId | Types.ObjectId;
 	targetKey: string;
 	modifier: number;
 }

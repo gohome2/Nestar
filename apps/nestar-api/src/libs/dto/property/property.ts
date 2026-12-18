@@ -1,5 +1,6 @@
+import { Member } from '../member/member';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
-import type { ObjectId } from 'mongoose';
+import { type ObjectId, Types } from 'mongoose';
 import { PropertyLocation, PropertyStatus, PropertyType } from '../../enums/property.enum';
 
 @ObjectType()
@@ -59,7 +60,7 @@ export class Property {
 	propertyRent: boolean;
 
 	@Field(() => String)
-	memberId: ObjectId;
+	memberId: Types.ObjectId;
 
 	@Field(() => Date, { nullable: true })
 	soldAt?: Date;
@@ -75,4 +76,7 @@ export class Property {
 
 	@Field(() => Date)
 	updatedAt: Date;
+
+	@Field(() => Member, { nullable: true })
+	memberData?: Member;
 }
