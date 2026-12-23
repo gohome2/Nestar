@@ -63,18 +63,18 @@ export class MemberResolver {
 	@Query(() => Member)
 	public async getMember(
 		@Args('memberId') input: string,
-		@AuthMember('_id') memberId: Types.ObjectId | null,
+		@AuthMember('_id') memberId: Types.ObjectId | null, //
 	): Promise<Member> {
 		console.log('Query: getMember');
 		const targetId = shapeIntoMongoObjectId(input);
-		return this.memberService.getMember(memberId, targetId);
+		return await this.memberService.getMember(memberId, targetId);
 	}
 
 	@UseGuards(WithoutGuard)
 	@Query(() => Members)
 	public async getAgents(
 		@Args('input') input: AgentsInquiry,
-		@AuthMember('_id') memberId: Types.ObjectId | null,
+		@AuthMember('_id') memberId: Types.ObjectId | null, //
 	): Promise<Members> {
 		console.log('Query: getAgents');
 		return await this.memberService.getAgents(memberId, input);
