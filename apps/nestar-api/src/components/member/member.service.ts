@@ -113,17 +113,10 @@ export class MemberService {
 
 	public async getAgents(memberId: Types.ObjectId | null, input: AgentsInquiry): Promise<Members> {
 		const { text } = input.search;
+		const match: T = { memberType: MemberType.AGENT, memberStatus: MemberStatus.ACTIVE };
+		const sort: T = { [input?.sort ?? 'createdAt']: input?.direction ?? Direction.DESC };
 
-		const match: T = {
-			memberType: MemberType.AGENT, memberStatus: MemberStatus.ACTIVE
-		};
-
-		const sort: T = {
-			[input?.sort ?? 'createdAt']: input?.direction ?? Direction.DESC
-		};
-
-		if (text) match.memberNick = { $regex: new RegExp(text, 'i'), };
-
+		if (text) match.memberNick = { $regex: new RegExp(text, 'i') };
 		console.log('match:', match);
 
 		const result = await this.memberModel
@@ -133,12 +126,9 @@ export class MemberService {
 				{
 					$facet: {
 						list: [
-							{
-								$skip: (input.page - 1) * input.limit,
-							},
-							{
-								$limit: input.limit,
-							},
+							{ $skip: (input.page - 1) * input.limit },
+							{ $limit: input.limit },
+							// meLiked
 						],
 						metaCounter: [{ $count: 'total' }],
 					},
